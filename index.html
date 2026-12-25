@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++JS — ブラウザで動くC++</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./coi-serviceworker.js"></script>
+</head>
+<body>
+<header>
+  <h1>C++JS</h1>
+  <span class="sub">本物のClang 22がブラウザの中でC++をコンパイル・実行</span>
+  <span id="env-badge" class="badge"></span>
+  <div class="spacer"></div>
+  <select id="sample" title="サンプル"></select>
+  <button id="theme" title="テーマ切替">◐</button>
+  <button id="run" class="primary">▶ 実行 (Ctrl+Enter)</button>
+  <button id="stop" disabled>■ 停止</button>
+</header>
+<main>
+  <section class="editor-pane">
+    <div class="tabs" id="tabs"></div>
+    <div class="editor-wrap">
+      <div class="line-numbers" id="line-numbers">1</div>
+      <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    </div>
+    <div class="settings">
+      <label>標準
+        <select id="std">
+          <option>c++14</option><option>c++17</option>
+          <option selected>c++20</option><option>c++23</option>
+        </select>
+      </label>
+      <label>最適化
+        <select id="opt"><option>O0</option><option>O1</option><option selected>O2</option><option>O3</option></select>
+      </label>
+      <label><input type="checkbox" id="wall" checked> -Wall</label>
+      <label><input type="checkbox" id="wextra"> -Wextra</label>
+      <label><input type="checkbox" id="wpedantic"> -Wpedantic</label>
+      <label title="std::thread を使う場合に必要。SharedArrayBuffer（COOP/COEP）が必要">
+        <input type="checkbox" id="threads"> スレッドモード
+      </label>
+      <input id="extra-flags" placeholder="追加フラグ (例: -DDEBUG)" size="18">
+      <button id="download-cpp">.cpp保存</button>
+      <button id="download-wasm" disabled>.wasm保存</button>
+    </div>
+  </section>
+  <section class="io-pane">
+    <div class="io-block">
+      <h2>標準入力 (stdin)</h2>
+      <textarea id="stdin" rows="3" spellcheck="false"></textarea>
+      <label class="argv">argv <input id="argv" placeholder="引数をスペース区切りで"></label>
+    </div>
+    <div class="io-block grow">
+      <h2>出力 <span id="status"></span></h2>
+      <pre id="output"></pre>
+    </div>
+    <div class="io-block">
+      <h2>コンパイル診断</h2>
+      <pre id="diagnostics"></pre>
+    </div>
+  </section>
+</main>
+<footer>
+  コードはサーバーに送られません。初回のみコンパイラ（約100MB）と例外対応ライブラリ等（約8.5MB）をダウンロードします（以降キャッシュ）。
+  例外(throw/try)対応。スレッドはSharedArrayBufferが使える環境（COOP/COEP）でのみ動作します。
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
