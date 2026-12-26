@@ -1,15 +1,1 @@
-{
-  "name": "cppjs",
-  "version": "0.1.0",
-  "description": "C++JS - real Clang C++ running in the browser (exceptions and threads included)",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "start": "node server.mjs",
-    "test": "node test/verify.mjs"
-  },
-  "devDependencies": {
-    "@yowasp/clang": "22.0.0-git20695-13"
-  },
-  "license": "MIT"
-}
+{"author":"Mutsu_0120","bugs":{"url":"https://github.com/1919114514yasenpai-maker/CppJS/issues"},"description":"C++JS - real Clang C++ running in the browser (exceptions and threads included)","devDependencies":{"@yowasp/clang":"22.0.0-git20695-13"},"homepage":"https://1919114514yasenpai-maker.github.io/CppJS/","keywords":["cpp","c++","clang","llvm","webassembly","wasm","wasi","compiler","browser","playground"],"license":"MIT","name":"cppjs","private":true,"repository":{"type":"git","url":"git+https://github.com/1919114514yasenpai-maker/CppJS.git"},"scripts":{"start":"node server.mjs","test":"node test/verify.mjs"},"type":"module","version":"0.1.0"}

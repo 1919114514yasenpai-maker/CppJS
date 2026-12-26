@@ -1,5 +1,13 @@
 # C++JS
 
+**▶ デモ: https://1919114514yasenpai-maker.github.io/CppJS/**
+
+> **C++JS** runs real Clang 22 (YoWASP build) entirely in your browser and
+> compiles & executes your C++14–23 code to WebAssembly on the spot — no
+> server involved. Exceptions (`throw`/`try`/`catch`) and threads
+> (`std::thread`/`std::mutex`) work too. First visit downloads the compiler
+> (~100 MB from CDN, cached afterwards). See below for details (Japanese).
+
 ブラウザで動くC++。「C++JS」という名前の定番プロダクトは確認できなかったので作りました。
 近い既存物は [JSCPP](https://github.com/felixhao28/JSCPP)（JavaScript製の限定的なC++インタプリタ）や
 [Cpp.js](https://cpp.js.org/) / [Emscripten](https://emscripten.org/)（事前にWasm化する道具）です。
@@ -51,6 +59,28 @@ COOP/COEPヘッダを付与してスレッドを有効化しようとします�
 - ソケット/ネットワーク、fork/exec、シグナル等のOS機能はありません（WASI preview1の範囲）。
 - ファイルは実行中だけ存在する仮想FSです（永続化されません）。
 - 32bit WebAssemblyのため `sizeof(void*)` / `sizeof(long)` は4です。64bit整数は `long long` を使ってください。
+
+## ブラウザ要件
+
+- WebAssembly例外処理（exnref）対応ブラウザ: Chrome 137+ / Firefox 131+ / Safari 18.4+ 目安
+  （例外を使わないコードは、それより古いブラウザでも動く場合があります）
+- スレッドには `crossOriginIsolated`（COOP/COEPヘッダ、または同梱の
+  `coi-serviceworker.js`）が必要です。付けられない配信環境ではスレッドのみ不可。
+- 初回はコンパイラ約100MB＋vendor約8.5MBのダウンロードがあるため、高速回線推奨。
+
+## ファイル構成
+
+| ファイル | 役割 |
+|---|---|
+| `index.html` / `styles.css` / `app.js` | エディタUI（複数ファイル、サンプル、設定） |
+| `compiler-worker.js` | YoWASP Clangを読み込み、C++をwasmにコンパイル |
+| `runner-worker.js` / `thread-worker.js` | 生成wasmの実行、`std::thread` 用Worker |
+| `wasi-host.js` | WASI preview1ホスト（stdin/argv/仮想FS等） |
+| `tar.js` | `vendor/vendor.tar.gz` の展開 |
+| `coi-serviceworker.js` | 静的ホスティングでCOOP/COEPを付与 |
+| `server.mjs` | ローカル用COOP/COEP付き静的サーバー（`npm start`） |
+| `vendor/vendor.tar.gz` | 例外対応libc++一式、wasip1-threads sysroot、compiler-rt builtins |
+| `test/` | Node上での検証（`npm test`） |
 
 ## 検証
 
