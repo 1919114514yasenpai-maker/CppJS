@@ -1,6 +1,8 @@
 # C++JS
 
-**▶ デモ: https://1919114514yasenpai-maker.github.io/CppJS/**
+**▶ デモ: https://cppjs.vercel.app/** （COOP/COEPヘッダ付き、スレッド対応）
+
+ミラー: https://1919114514yasenpai-maker.github.io/CppJS/ （GitHub Pages。ヘッダを付けられないため環境によりスレッド不可）
 
 > **C++JS** runs real Clang 22 (YoWASP build) entirely in your browser and
 > compiles & executes your C++14–23 code to WebAssembly on the spot — no
@@ -33,8 +35,10 @@ C++JSは玩具のサブセットではなく、**本物のClang 22（[YoWASP](ht
 npm start        # http://localhost:8080 （COOP/COEPヘッダ付きサーバー）
 ```
 
-静的ホスティング（GitHub Pages等）でも動きます。その場合 `coi-serviceworker.js` が
-COOP/COEPヘッダを付与してスレッドを有効化しようとします（ブラウザにより不可の場合あり）。
+Vercel版デモ（https://cppjs.vercel.app/）は `vercel.json` でCOOP/COEPヘッダを
+直接付与しているため、スレッド（SharedArrayBuffer）が有効になります。
+GitHub Pages等の静的ホスティングでも動きますが、その場合 `coi-serviceworker.js` が
+ヘッダ付与を試みる形になり、ブラウザによりスレッドが使えない場合があります（実測で不可の例あり）。
 
 初回のみコンパイラ本体（約100MB、CDNから）と `vendor/vendor.tar.gz`（約8.5MB）を
 ダウンロードします。2回目以降はブラウザキャッシュが効きます。
